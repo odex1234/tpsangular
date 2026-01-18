@@ -1,0 +1,61 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/">Home</a>
+        <a routerLink="/exams">Exams</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>Exam Schedule</h1>
+        <p>Browse all upcoming exams and their details</p>
+    </div>
+
+    @if (loading) {
+        <div class="loading">
+            <p>Loading exams...</p>
+        </div>
+    } @else {
+        <div class="table-container">
+            <table class="exams-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>Duration</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for(exam of exams; track exam.id) {
+                        <tr>
+                            <td>{{ exam.id }}</td>
+                            <td class="exam-title">{{ exam.title }}</td>
+                            <td>
+                                <span class="subject-badge">{{ exam.subject }}</span>
+                            </td>
+                            <td>{{ exam.date }}</td>
+                            <td>{{ exam.startTime }}</td>
+                            <td>{{ exam.duration }} min</td>
+                            <td>
+                                <a [routerLink]="['/exams', exam.id]" class="btn-view">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                    } @empty {
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No exams found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

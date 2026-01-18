@@ -1,0 +1,41 @@
+<div class="student-manager-container">
+  <h2>Gestion des étudiants</h2>
+  
+  <!-- Formulaire d'ajout -->
+  <div class="add-form">
+    <h3>Ajouter un étudiant</h3>
+    <input [(ngModel)]="newStudent.name" placeholder="Nom complet">
+    <input [(ngModel)]="newStudent.email" placeholder="Email">
+    <select [(ngModel)]="newStudent.promo">
+      <option value="3A">3ème année</option>
+      <option value="4A">4ème année</option>
+    </select>
+    <button (click)="addStudent()">Ajouter</button>
+  </div>
+
+  <!-- Liste des étudiants avec @for -->
+  <div class="student-list">
+    @for (student of students; track student.id) {
+      <app-student-card-component 
+        [student]="student"
+        [isSelected]="student.id === selectedStudentId"
+        (selected)="onStudentSelected($event)"
+        (deleted)="onStudentDeleted($event)">
+      </app-student-card-component>
+    } @empty {
+      <p>Aucun étudiant pour le moment.</p>
+    }
+  </div>
+
+  <!-- Affichage des détails de l'étudiant sélectionné avec @if -->
+  @if (selectedStudent) {
+    <div class="details-panel">
+      <h3>Détails de {{ selectedStudent.name }}</h3>
+      <p><strong>Email :</strong> {{ selectedStudent.email }}</p>
+      <p><strong>Promotion :</strong> {{ selectedStudent.promo }}</p>
+      <button (click)="selectedStudent = null; selectedStudentId = null">Fermer</button>
+    </div>
+  }
+
+  <p class="counter">Total : {{ students.length }} étudiant(s)</p>
+</div>

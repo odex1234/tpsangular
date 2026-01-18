@@ -1,0 +1,66 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/admin">Home</a>
+        <a routerLink="/admin/exams">Exams</a>
+        <a routerLink="/admin/rooms">Rooms</a>
+        <a routerLink="/admin/invigilators">Invigilators</a>
+    </nav>
+</div>
+
+<div class="container">
+    @if (loading) {
+        <div class="loading">
+            <p>Loading exam details...</p>
+        </div>
+    } @else if (exam) {
+        <div class="detail-card">
+            <div class="detail-header">
+                <h1>{{ exam.title }}</h1>
+                <span class="badge">{{ exam.subject }}</span>
+            </div>
+
+            <div class="detail-content">
+                <div class="info-section">
+                    <h2>Exam Information</h2>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Subject:</span>
+                            <span class="info-value">{{ exam.subject }}</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Date:</span>
+                            <span class="info-value">{{ exam.date }}</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Start Time:</span>
+                            <span class="info-value">{{ exam.startTime }}</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Duration:</span>
+                            <span class="info-value">{{ exam.duration }} minutes</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-label">Exam ID:</span>
+                            <span class="info-value">#{{ exam.id }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" (click)="goBack()">
+                    <span>← Back to Exams</span>
+                </button>
+                <button class="btn btn-danger" (click)="deleteExam()">
+                    <span>Delete Exam</span>
+                </button>
+            </div>
+        </div>
+    }
+</div>

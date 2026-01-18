@@ -1,0 +1,53 @@
+<div class="navbar">
+    <h2>ExamManager - Teacher</h2>
+    <nav>
+        <a routerLink="/teacher">Dashboard</a>
+        <a routerLink="/teacher/supervisions">My Supervisions</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="welcome-section">
+        <h1>Welcome to Your Teacher Dashboard</h1>
+        <p>Manage your exam supervisions and view your schedule</p>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="stats">
+            <div class="stat-icon">📝</div>
+            <h2>Total Exams</h2>
+            <p class="stat-number">{{ totalExams }}</p>
+            <span class="stat-label">Exams in system</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-icon">👁️</div>
+            <h2>My Supervisions</h2>
+            <p class="stat-number">{{ mySupervisions }}</p>
+            <span class="stat-label">Assigned to me</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-icon">📅</div>
+            <h2>Upcoming</h2>
+            <p class="stat-number">{{ upcomingExams }}</p>
+            <span class="stat-label">This month</span>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <a routerLink="/teacher/supervisions" class="action-card">
+                <span class="action-icon">📄</span>
+                <h3>View My Supervisions</h3>
+                <p>See all exams assigned to you</p>
+            </a>
+            <a routerLink="/teacher/supervisions" class="action-card">
+                <span class="action-icon">⏰</span>
+                <h3>Upcoming Schedule</h3>
+                <p>Check your upcoming exam schedule</p>
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@let p = product();
+
+
+@if (p) {
+    @if(!isInPannel()) {
+    
+    <div class="product">
+    <img [src]="p?.images?.[randomImageIndex()]">
+    <div class="title-price">
+        <h3>{{p?.title}}</h3>
+        <h4>{{p?.price}} $</h4>
+    </div>
+    <div class="add-pannel-learn-more">
+        <button id="add-pannel" (click)="addToPannel(p)">Add to Pannel</button>
+        <a class="learn-more" [routerLink]="['/product', p.id]">Learn More</a>
+    </div>
+</div>
+
+}
+
+@else {
+    
+        <div class="pannel-product">
+            <img class="pannel-image" [src]="p?.images?.[randomImageIndex()]">
+            <div class="title-price-2">
+                <h3>{{p.title}}</h3>
+                <h4>{{p?.price}} $</h4>
+            </div>
+            <div class="delete-learn-more">
+                <button id="delete-button" (click)="deleteFromPannel(p.id)">Delete From Pannel</button>
+                <a class="learn-more2" [routerLink]="['/product', p.id]">Learn More</a>
+            </div>
+        </div>
+    
+}
+}
+
+
+

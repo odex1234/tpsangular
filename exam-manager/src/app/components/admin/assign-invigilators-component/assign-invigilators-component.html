@@ -1,0 +1,204 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/admin">Home</a>
+        <a routerLink="/admin/exams">Exams</a>
+        <a routerLink="/admin/rooms">Rooms</a>
+        <a routerLink="/admin/invigilators">Invigilators</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>Manage Invigilators</h1>
+        <button class="btn-add" (click)="toggleAddForm()">
+            {{ showAddForm ? '✕ Cancel' : '+ Add Invigilator' }}
+        </button>
+    </div>
+
+    @if (showAddForm) {
+        <div class="form-card">
+            <h2>Add New Invigilator</h2>
+            <form [formGroup]="invigilatorForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            formControlName="name"
+                            placeholder="e.g., Dr. John Smith"
+                            [class.error]="submitted && f['name'].errors"
+                        >
+                        @if (submitted && f['name'].errors) {
+                            <div class="error-message">
+                                @if (f['name'].errors['required']) {
+                                    <span>Name is required</span>
+                                }
+                                @if (f['name'].errors['minlength']) {
+                                    <span>Name must be at least 3 characters</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            formControlName="email"
+                            placeholder="e.g., john@university.edu"
+                            [class.error]="submitted && f['email'].errors"
+                        >
+                        @if (submitted && f['email'].errors) {
+                            <div class="error-message">
+                                @if (f['email'].errors['required']) {
+                                    <span>Email is required</span>
+                                }
+                                @if (f['email'].errors['email']) {
+                                    <span>Please enter a valid email</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            formControlName="phone"
+                            placeholder="e.g., +1-555-0101"
+                            [class.error]="submitted && f['phone'].errors"
+                        >
+                        @if (submitted && f['phone'].errors) {
+                            <div class="error-message">
+                                @if (f['phone'].errors['required']) {
+                                    <span>Phone is required</span>
+                                }
+                                @if (f['phone'].errors['pattern']) {
+                                    <span>Please enter a valid phone number</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <input 
+                            type="text" 
+                            id="department" 
+                            formControlName="department"
+                            placeholder="e.g., Mathematics"
+                            [class.error]="submitted && f['department'].errors"
+                        >
+                        @if (submitted && f['department'].errors) {
+                            <div class="error-message">
+                                @if (f['department'].errors['required']) {
+                                    <span>Department is required</span>
+                                }
+                                @if (f['department'].errors['minlength']) {
+                                    <span>Department must be at least 2 characters</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Add Invigilator
+                    </button>
+                </div>
+            </form>
+        </div>
+    }
+
+    <div class="invigilators-grid">
+        @for(invigilator of invigilators; track invigilator.id) {
+            <div class="invigilator-card">
+                <div class="card-header">
+                    <h3>{{ invigilator.name }}</h3>
+                    <span class="badge">{{ invigilator.department }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <span class="icon">✉</span>
+                        <span>{{ invigilator.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <span>{{ invigilator.phone }}</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-delete" (click)="deleteInvigilator(invigilator.id, invigilator.name)">
+                        🗑 Remove
+                    </button>
+                </div>
+            </div>
+        } @empty {
+            <div class="empty-state">
+                <p>No invigilators found. Add one to get started!</p>
+            </div>
+        }
+    </div>
+
+    <div class="exams-section">
+        <h2>Assign Invigilators to Exams</h2>
+        <div class="exams-grid">
+            @for(exam of exams; track exam.id) {
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>{{ exam.title }}</h3>
+                        <span class="subject-badge">{{ exam.subject }}</span>
+                    </div>
+                    <div class="exam-body">
+                        <div class="info-row">
+                            <span class="label">Date:</span>
+                            <span class="value">{{ exam.date }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Time:</span>
+                            <span class="value">{{ exam.startTime }} ({{ exam.duration }} min)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Assigned Invigilators:</span>
+                            <div class="value">
+                                @if (getAssignedInvigilators(exam).length > 0) {
+                                    @for(inv of getAssignedInvigilators(exam); track inv.id) {
+                                        <span class="assigned-badge">{{ inv.name }}</span>
+                                    }
+                                } @else {
+                                    <span class="not-assigned">No invigilators assigned</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="assignment-section">
+                        <label>Select Invigilators:</label>
+                        <div class="invigilators-checklist">
+                            @for(invigilator of invigilators; track invigilator.id) {
+                                <div class="checkbox-item">
+                                    <label>
+                                        <input 
+                                            type="checkbox" 
+                                            [checked]="isInvigilatorAssigned(exam, invigilator.id)"
+                                            (change)="toggleInvigilatorForExam(exam.id, invigilator.id)"
+                                        >
+                                        <span>{{ invigilator.name }} ({{ invigilator.department }})</span>
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            } @empty {
+                <div class="empty-state">
+                    <p>No exams found.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 10px rgba(51, 105, 255, 0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(51, 105, 255, 0.15);
+  border-color: #3369FF;
+}
+
+.card.selected {
+  background: #f0f5ff;
+  border: 1.5px solid #3369FF;
+  box-shadow: 0 6px 16px rgba(51, 105, 255, 0.25);
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3369FF, #5e8cff);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.2em;
+  margin-right: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(51, 105, 255, 0.3);
+}
+
+.info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info h3 {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.info p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 0.88em;
+}
+
+.badge {
+  display: inline-block;
+  background: #3369FF;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.75em;
+  font-weight: 500;
+  margin-top: 6px;
+  align-self: flex-start;
+  transition: background 0.2s ease;
+}
+
+.card:hover .badge {
+  background: #5a87ff;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #ff4d4f;
+  border: 1px solid #ff4d4f;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+  background: #ff4d4f;
+  color: #fff;
+  transform: scale(1.05);
+}

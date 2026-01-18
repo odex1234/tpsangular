@@ -1,0 +1,19 @@
+<div class="card" (click)="selectStudent()">
+
+  @if (student) {
+    <div class="avatar">{{ student.name.charAt(0) }}</div>
+
+    <div class="info">
+      <h3>{{ student.name }}</h3>
+      <p>{{ student.email }}</p>
+      <span class="badge">{{ student.promo }}</span>
+    </div>
+
+    <button (click)="deleteStudent($event)" class="delete-btn">
+      Supprimer
+    </button>
+  } @else {
+    <div>Aucun étudiant sélectionné</div>
+  }
+
+</div>

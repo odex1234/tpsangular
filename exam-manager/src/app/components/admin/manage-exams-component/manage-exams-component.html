@@ -1,0 +1,21 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/admin">Home</a>
+        <a routerLink="/admin/exams">Exams</a>
+        <a routerLink="/admin/rooms">Rooms</a>
+        <a routerLink="/admin/invigilators">Invigilators</a>
+    </nav>
+</div>
+
+<h1>Welcome to exam mangaer page</h1>
+
+<div class="add-exam-section">
+    <button class="btn-add" routerLink="/admin/exams/add">
+        + Add New Exam
+    </button>
+</div>
+
+@for(exam of exams; track exam.id) {
+    <app-exam-component [exam]="exam" (delete)="onDeleteExam($event)"/>
+}

@@ -1,0 +1,125 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/admin">Home</a>
+        <a routerLink="/admin/exams">Exams</a>
+        <a routerLink="/admin/rooms">Rooms</a>
+        <a routerLink="/admin/invigilators">Invigilators</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-header">
+            <h1>Add New Exam</h1>
+            <p>Fill in the details to create a new exam</p>
+        </div>
+
+        <form [formGroup]="examForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="title">Exam Title *</label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        formControlName="title"
+                        placeholder="e.g., Midterm Exam"
+                        [class.error]="submitted && f['title'].errors"
+                    >
+                    @if (submitted && f['title'].errors) {
+                        <div class="error-message">
+                            @if (f['title'].errors['required']) {
+                                <span>Title is required</span>
+                            }
+                            @if (f['title'].errors['minlength']) {
+                                <span>Title must be at least 3 characters</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input 
+                        type="text" 
+                        id="subject" 
+                        formControlName="subject"
+                        placeholder="e.g., Mathematics"
+                        [class.error]="submitted && f['subject'].errors"
+                    >
+                    @if (submitted && f['subject'].errors) {
+                        <div class="error-message">
+                            @if (f['subject'].errors['required']) {
+                                <span>Subject is required</span>
+                            }
+                            @if (f['subject'].errors['minlength']) {
+                                <span>Subject must be at least 2 characters</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Exam Date *</label>
+                    <input 
+                        type="date" 
+                        id="date" 
+                        formControlName="date"
+                        [class.error]="submitted && f['date'].errors"
+                    >
+                    @if (submitted && f['date'].errors) {
+                        <div class="error-message">
+                            <span>Date is required</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="startTime">Start Time *</label>
+                    <input 
+                        type="time" 
+                        id="startTime" 
+                        formControlName="startTime"
+                        [class.error]="submitted && f['startTime'].errors"
+                    >
+                    @if (submitted && f['startTime'].errors) {
+                        <div class="error-message">
+                            <span>Start time is required</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (minutes) *</label>
+                    <input 
+                        type="number" 
+                        id="duration" 
+                        formControlName="duration"
+                        placeholder="e.g., 90"
+                        min="1"
+                        [class.error]="submitted && f['duration'].errors"
+                    >
+                    @if (submitted && f['duration'].errors) {
+                        <div class="error-message">
+                            @if (f['duration'].errors['required']) {
+                                <span>Duration is required</span>
+                            }
+                            @if (f['duration'].errors['min']) {
+                                <span>Duration must be at least 1 minute</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="onCancel()">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Create Exam
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

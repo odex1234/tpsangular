@@ -1,0 +1,65 @@
+@let p = product();
+
+@if (p) {
+  <div class="product-page">
+
+    <!-- Image -->
+    <div class="product-image">
+      <img [src]="p.thumbnail" [alt]="p.title" />
+    </div>
+
+    <!-- Infos -->
+    <div class="product-info">
+      <h1 class="title">{{ p.title }}</h1>
+      <p class="brand">{{ p.brand }} • {{ p.category }}</p>
+
+      <div class="rating">
+        ⭐ {{ p.rating }} / 5
+      </div>
+
+      <p class="description">
+        {{ p.description }}
+      </p>
+
+      <!-- Price -->
+      <div class="price-section">
+        <span class="price">
+          {{ p.price  }}
+        </span>
+
+        @if (p.discountPercentage > 0) {
+          <span class="discount">
+            -{{ p.discountPercentage }}%
+          </span>
+        }
+      </div>
+
+      <!-- Stock -->
+      <div
+        class="stock"
+        [class.in]="p.availabilityStatus === 'In Stock'"
+        [class.low]="p.availabilityStatus === 'Low Stock'"
+        [class.out]="p.availabilityStatus === 'Out of Stock'"
+      >
+        {{ p.availabilityStatus }}
+      </div>
+
+      <!-- Tags -->
+      <div class="tags">
+        @for (tag of p.tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+
+      <!-- Button -->
+      <button
+        class="btn"
+        [disabled]="p.availabilityStatus === 'Out of Stock'"
+        (click)="addToPannel(p)"
+      >
+        Add to Cart
+      </button>
+    </div>
+
+  </div>
+}

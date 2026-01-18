@@ -1,0 +1,30 @@
+@let exame= exam();
+
+<div class="exam-card">
+  <div class="exam-header">
+    <h3 class="exam-title">{{ exame?.title }}</h3>
+    <span class="exam-subject">{{ exame?.subject }}</span>
+  </div>
+
+  <div class="exam-body">
+    <div class="exam-info">
+      <span class="label">Date:</span>
+      <span>{{ exame?.date }}</span>
+    </div>
+
+    <div class="exam-info">
+      <span class="label">Start Time:</span>
+      <span>{{ exame?.startTime }}</span>
+    </div>
+
+    <div class="exam-info">
+      <span class="label">Duration:</span>
+      <span>{{ exame?.duration }} min</span>
+    </div>
+  </div>
+
+  <div class="exam-footer">
+    <a [routerLink]="['/admin/exams', exame?.id]" class="btn primary">View Details</a>
+    <button class="btn danger" (click)="deleteExam(exame?.id)">Delete</button>
+  </div>
+</div>

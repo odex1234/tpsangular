@@ -1,0 +1,225 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/admin">Home</a>
+        <a routerLink="/admin/exams">Exams</a>
+        <a routerLink="/admin/rooms">Rooms</a>
+        <a routerLink="/admin/invigilators">Invigilators</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>Manage Rooms</h1>
+        <button class="btn-add" (click)="toggleAddForm()">
+            {{ showAddForm ? '✕ Cancel' : '+ Add Room' }}
+        </button>
+    </div>
+
+    @if (showAddForm) {
+        <div class="form-card">
+            <h2>Add New Room</h2>
+            <form [formGroup]="roomForm" (ngSubmit)="onSubmit()">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Room Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            formControlName="name"
+                            placeholder="e.g., Room A101"
+                            [class.error]="submitted && f['name'].errors"
+                        >
+                        @if (submitted && f['name'].errors) {
+                            <div class="error-message">
+                                @if (f['name'].errors['required']) {
+                                    <span>Room name is required</span>
+                                }
+                                @if (f['name'].errors['minlength']) {
+                                    <span>Name must be at least 2 characters</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="building">Building *</label>
+                        <input 
+                            type="text" 
+                            id="building" 
+                            formControlName="building"
+                            placeholder="e.g., Main Building"
+                            [class.error]="submitted && f['building'].errors"
+                        >
+                        @if (submitted && f['building'].errors) {
+                            <div class="error-message">
+                                @if (f['building'].errors['required']) {
+                                    <span>Building is required</span>
+                                }
+                                @if (f['building'].errors['minlength']) {
+                                    <span>Building must be at least 2 characters</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity *</label>
+                        <input 
+                            type="number" 
+                            id="capacity" 
+                            formControlName="capacity"
+                            placeholder="e.g., 50"
+                            min="1"
+                            max="500"
+                            [class.error]="submitted && f['capacity'].errors"
+                        >
+                        @if (submitted && f['capacity'].errors) {
+                            <div class="error-message">
+                                @if (f['capacity'].errors['required']) {
+                                    <span>Capacity is required</span>
+                                }
+                                @if (f['capacity'].errors['min']) {
+                                    <span>Capacity must be at least 1</span>
+                                }
+                                @if (f['capacity'].errors['max']) {
+                                    <span>Capacity cannot exceed 500</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="floor">Floor *</label>
+                        <input 
+                            type="number" 
+                            id="floor" 
+                            formControlName="floor"
+                            placeholder="e.g., 1"
+                            min="0"
+                            max="20"
+                            [class.error]="submitted && f['floor'].errors"
+                        >
+                        @if (submitted && f['floor'].errors) {
+                            <div class="error-message">
+                                @if (f['floor'].errors['required']) {
+                                    <span>Floor is required</span>
+                                }
+                                @if (f['floor'].errors['min']) {
+                                    <span>Floor must be at least 0</span>
+                                }
+                                @if (f['floor'].errors['max']) {
+                                    <span>Floor cannot exceed 20</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input 
+                                type="checkbox" 
+                                formControlName="hasProjector"
+                            >
+                            <span>Has Projector</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Add Room
+                    </button>
+                </div>
+            </form>
+        </div>
+    }
+
+    <div class="rooms-grid">
+        @for(room of rooms; track room.id) {
+            <div class="room-card">
+                <div class="card-header">
+                    <h3>{{ room.name }}</h3>
+                    @if (room.hasProjector) {
+                        <span class="projector-badge">📽️ Projector</span>
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="label">Building:</span>
+                        <span class="value">{{ room.building }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Floor:</span>
+                        <span class="value">{{ room.floor }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Capacity:</span>
+                        <span class="value capacity">{{ room.capacity }} seats</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-delete" (click)="deleteRoom(room.id, room.name)">
+                        🗑 Delete
+                    </button>
+                </div>
+            </div>
+        } @empty {
+            <div class="empty-state">
+                <p>No rooms found. Add one to get started!</p>
+            </div>
+        }
+    </div>
+
+    <div class="exams-section">
+        <h2>Assign Rooms to Exams</h2>
+        <div class="exams-grid">
+            @for(exam of exams; track exam.id) {
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3>{{ exam.title }}</h3>
+                        <span class="subject-badge">{{ exam.subject }}</span>
+                    </div>
+                    <div class="exam-body">
+                        <div class="info-row">
+                            <span class="label">Date:</span>
+                            <span class="value">{{ exam.date }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Time:</span>
+                            <span class="value">{{ exam.startTime }} ({{ exam.duration }} min)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Assigned Room:</span>
+                            @if (getAssignedRoom(exam); as assignedRoom) {
+                                <span class="value assigned">{{ assignedRoom.name }} - {{ assignedRoom.building }}</span>
+                            } @else {
+                                <span class="value not-assigned">Not assigned</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="assignment-section">
+                        <label for="room-select-{{exam.id}}">Select Room:</label>
+                        <select 
+                            id="room-select-{{exam.id}}"
+                            [value]="exam.roomId || ''"
+                            (change)="assignRoomToExam(exam.id, +$any($event.target).value)"
+                            class="room-select"
+                        >
+                            <option value="">-- Select a room --</option>
+                            @for(room of rooms; track room.id) {
+                                <option [value]="room.id">
+                                    {{ room.name }} - {{ room.building }} ({{ room.capacity }} seats)
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            } @empty {
+                <div class="empty-state">
+                    <p>No exams found.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

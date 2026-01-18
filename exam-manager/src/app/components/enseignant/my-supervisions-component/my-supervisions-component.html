@@ -1,0 +1,88 @@
+<div class="navbar">
+    <h2>ExamManager - Teacher</h2>
+    <nav>
+        <a routerLink="/teacher">Dashboard</a>
+        <a routerLink="/teacher/supervisions">My Supervisions</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>My Exam Supervisions</h1>
+        <p>View and manage your assigned exam supervisions</p>
+    </div>
+
+    @if (loading) {
+        <div class="loading">
+            <p>Loading your supervisions...</p>
+        </div>
+    } @else {
+        <div class="supervisions-list">
+            @for(supervision of supervisions; track supervision.id) {
+                <div class="supervision-card">
+                    <div class="card-header">
+                        <div class="title-section">
+                            <h2>{{ supervision.exam.title }}</h2>
+                            <span class="subject-badge">{{ supervision.exam.subject }}</span>
+                        </div>
+                        <span class="status-badge" [ngClass]="getStatusBadgeClass(supervision.status)">
+                            {{ getStatusText(supervision.status) }}
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="info-grid">
+                            <div class="info-section">
+                                <h3>📅 Exam Details</h3>
+                                <div class="info-item">
+                                    <span class="label">Date:</span>
+                                    <span class="value">{{ supervision.exam.date }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Time:</span>
+                                    <span class="value">{{ supervision.exam.startTime }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">{{ supervision.exam.duration }} min</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>🏫 Room Information</h3>
+                                <div class="info-item">
+                                    <span class="label">Room:</span>
+                                    <span class="value">{{ supervision.room.name }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Building:</span>
+                                    <span class="value">{{ supervision.room.building }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Capacity:</span>
+                                    <span class="value">{{ supervision.room.capacity }} seats</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>👥 Co-Invigilators</h3>
+                                @for(invigilator of supervision.invigilators; track invigilator.id) {
+                                    <div class="invigilator-item">
+                                        <span class="invigilator-name">{{ invigilator.name }}</span>
+                                        <span class="invigilator-dept">{{ invigilator.department }}</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            } @empty {
+                <div class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h2>No Supervisions Assigned</h2>
+                    <p>You don't have any exam supervisions assigned yet.</p>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,14 @@
+@if(router.url === '/home') {
+    @for(p of products; track p.id) {
+      <app-product-component [product]="p" (productPanel)="onPannelAdd($event)" [isInPannel]="false"/>
+    }
+}
+@else {
+    @if(pannel().length > 0) {
+        @for (p of pannel(); track p.id) {
+            <app-product-component [product]="p" (productID)="onDeleteFromPannel($event)" [isInPannel]="true" />
+        }
+    } @else {
+        <p>Your pannel is empty. Add some products!</p>
+    }
+}

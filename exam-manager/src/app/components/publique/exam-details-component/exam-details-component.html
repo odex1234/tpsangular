@@ -1,0 +1,89 @@
+<div class="navbar">
+    <h2>ExamManager</h2>
+    <nav>
+        <a routerLink="/">Home</a>
+        <a routerLink="/exams">Exams</a>
+    </nav>
+</div>
+
+<div class="container">
+    @if (loading) {
+        <div class="loading">
+            <p>Loading exam details...</p>
+        </div>
+    } @else if (exam) {
+        <div class="detail-card">
+            <div class="detail-header">
+                <h1>{{ exam.title }}</h1>
+                <span class="badge">{{ exam.subject }}</span>
+            </div>
+
+            <div class="detail-content">
+                <div class="info-section">
+                    <h2>📝 Exam Information</h2>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📚</div>
+                            <div class="info-text">
+                                <span class="info-label">Subject:</span>
+                                <span class="info-value">{{ exam.subject }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📅</div>
+                            <div class="info-text">
+                                <span class="info-label">Date:</span>
+                                <span class="info-value">{{ exam.date }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-text">
+                                <span class="info-label">Start Time:</span>
+                                <span class="info-value">{{ exam.startTime }}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">⏱️</div>
+                            <div class="info-text">
+                                <span class="info-label">Duration:</span>
+                                <span class="info-value">{{ exam.duration }} minutes</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">🆔</div>
+                            <div class="info-text">
+                                <span class="info-label">Exam ID:</span>
+                                <span class="info-value">#{{ exam.id }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-section">
+                    <h3>📌 Important Notes</h3>
+                    <ul>
+                        <li>Please arrive at least 15 minutes before the exam start time</li>
+                        <li>Bring your valid student ID card</li>
+                        <li>No electronic devices are allowed during the exam</li>
+                        <li>Contact the exam office for any questions or concerns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" (click)="goBack()">
+                    ← Back to Exams
+                </button>
+                <a routerLink="/" class="btn btn-primary">
+                    Go to Home
+                </a>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,157 @@
+.student-manager-container {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(51, 105, 255, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.student-manager-container:hover {
+  box-shadow: 0 12px 36px rgba(51, 105, 255, 0.18);
+}
+
+h2 {
+  color: #1a1a1a;
+  font-size: 1.6em;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #3369FF;
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+.add-form {
+  background: #f5f8ff;
+  border: 1px solid rgba(51, 105, 255, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(51, 105, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.add-form:hover {
+  box-shadow: 0 4px 14px rgba(51, 105, 255, 0.08);
+}
+
+.add-form h3 {
+  color: #3369FF;
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.add-form input,
+.add-form select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #d6d9e0;
+  border-radius: 8px;
+  font-size: 0.95em;
+  background-color: #fff;
+  color: #333;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+  border-color: #3369FF;
+  box-shadow: 0 0 0 3px rgba(51, 105, 255, 0.15);
+  outline: none;
+}
+
+.add-form button {
+  background: linear-gradient(135deg, #3369FF, #5c87ff);
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.add-form button:hover {
+  background: linear-gradient(135deg, #5c87ff, #3369FF);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(51, 105, 255, 0.25);
+}
+
+.student-list {
+  margin-top: 25px;
+}
+
+.student-list p {
+  text-align: center;
+  color: #777;
+  font-size: 0.95em;
+  font-style: italic;
+}
+
+.details-panel {
+  margin-top: 30px;
+  background: #f7f9ff;
+  border: 1px solid rgba(51, 105, 255, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(51, 105, 255, 0.1);
+  animation: fadeIn 0.4s ease;
+}
+
+.details-panel h3 {
+  color: #3369FF;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.details-panel p {
+  color: #444;
+  margin: 5px 0;
+  font-size: 0.95em;
+}
+
+.details-panel button {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9em;
+  margin-top: 12px;
+  transition: all 0.3s ease;
+}
+
+.details-panel button:hover {
+  background: #d9363e;
+  transform: scale(1.05);
+}
+
+.counter {
+  text-align: right;
+  font-weight: 600;
+  color: #444;
+  font-size: 0.95em;
+  margin-top: 25px;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
